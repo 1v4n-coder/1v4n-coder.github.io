@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Control de Presencia</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Bebas+Neue&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+<div class="noise"></div>
+
+<header>
+  <div class="logo-mark">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <path d="M12 2L2 7l10 5 10-5-10-5z"/>
+      <path d="M2 17l10 5 10-5"/>
+      <path d="M2 12l10 5 10-5"/>
+    </svg>
+  </div>
+
+  <div class="header-text">
+    <h1>Control de Presencia</h1>
+    <p>SISTEMA DE REGISTRO · V2.0</p>
+  </div>
+
+  <div class="live-clock">
+    <div class="time" id="clock">--:--:--</div>
+    <div class="date" id="dateLine">--- -- ----</div>
+  </div>
+</header>
+
+<main>
+
+<div class="section-label">// Estado actual</div>
+
+<div class="stats-bar">
+  <div class="stat-item">
+    <div class="stat-label">Dentro ahora</div>
+    <div class="stat-val green" id="statInside">0</div>
+  </div>
+
+  <div class="stat-item">
+    <div class="stat-label">Fuera ahora</div>
+    <div class="stat-val red" id="statOutside">4</div>
+  </div>
+
+  <div class="stat-item">
+    <div class="stat-label">Total registros</div>
+    <div class="stat-val" id="statTotal">0</div>
+  </div>
+
+  <div class="stat-item">
+    <div class="stat-label">Último evento</div>
+    <div class="stat-val" id="statLast">—</div>
+  </div>
+</div>
+
+<div class="section-label">// Usuarios</div>
+<div class="users-grid" id="usersGrid"></div>
+
+<div class="log-section">
+  <div class="section-label">// Registro de actividad</div>
+
+  <div class="log-table-wrap">
+
+    <div class="log-controls">
+      <button class="filter-btn active" onclick="setFilter('all', this)">TODOS</button>
+      <button class="filter-btn" onclick="setFilter('V1ct0r', this)">V1CT0R</button>
+      <button class="filter-btn" onclick="setFilter('Nur14', this)">NUR14</button>
+      <button class="filter-btn" onclick="setFilter('Ju4n M1gu3l', this)">JU4N M1GU3L</button>
+      <button class="filter-btn" onclick="setFilter('L0urd3s', this)">L0URD3S</button>
+      <button class="clear-btn" onclick="clearLog()">BORRAR REGISTRO</button>
+    </div>
+
+    <div id="logContainer">
+      <div class="empty-log">— SIN ACTIVIDAD REGISTRADA —</div>
+    </div>
+
+  </div>
+</div>
+
+</main>
+
+<script src="script.js"></script>
+
+</body>
+</html>
